@@ -54,7 +54,7 @@ const S = [
 const deck = document.getElementById('deck'), dots = document.getElementById('dots'), cnt = document.getElementById('cnt');
 const N = S.length + 1;
 deck.innerHTML = S.map(([f, t, d], i) => `<section class="sl" aria-label="${i + 1} / ${N}"><figure><img src="guide/${f}.jpg" alt="${t} 화면" loading="${i < 2 ? 'eager' : 'lazy'}"></figure><div class="cap"><span class="n">${i + 1}</span><h2>${t}</h2><p>${d}</p></div></section>`).join('') +
-  `<section class="sl" aria-label="${N} / ${N}" style="justify-content:center"><div class="cap"><h2>직접 눌러 보고 싶다면</h2><p>예시 구단으로 모든 기능을 마음껏 눌러 볼 수 있어요. 우리 구단 기록은 바뀌지 않아요.</p></div><div class="end"><a class="p" href="demo/">기능 미리 체험하기 (시연판)</a><a class="g back" href="./">앱으로 돌아가기</a></div></section>`;
+  `<section class="sl" aria-label="${N} / ${N}" style="justify-content:center"><div class="cap"><h2>이제 직접 써 볼까요?</h2><p>궁금한 건 앱 '내 정보 → 기능 가이드'에서 언제든 다시 볼 수 있어요.</p></div><div class="end"><a class="p" href="./">앱으로 돌아가기</a></div></section>`;
 dots.innerHTML = Array.from({ length: N }, () => '<i></i>').join('');
 const cur = () => Math.round(deck.scrollLeft / deck.clientWidth);
 const upd = () => { const k = cur(); cnt.textContent = (k + 1) + ' / ' + N; [...dots.children].forEach((d, i) => d.classList.toggle('on', i === k)); document.getElementById('pv').disabled = k === 0; document.getElementById('nx').disabled = k === N - 1; };
