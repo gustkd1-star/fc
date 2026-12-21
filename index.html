@@ -19,7 +19,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<script src="bridge.js?v=20261222023858"></script>
+<script src="bridge.js?v=20261222024123"></script>
 <style>
 @font-face{font-family:"Pretendard";font-weight:100 900;font-style:normal;font-display:swap;src:url(/fc/fonts/pretendard.woff2?v=1) format("woff2")}
 :root{
@@ -1773,7 +1773,7 @@ function a2hsBar(){ if (db.a2hs) return ''; return `<div class="a2hs"><span clas
 function greetLine(e){ const my = attOf(e.id)[me()], t = e.kind === '11' && e.opp ? 'vs ' + e.opp + ' 경기' : e.title;
   // 12.22: 아래 카드와 같은 D-day·시각을 또 쓰지 않고, 내 응답 상태만 알려요
   const nm = esc(P(me()).name || '');
-  return my ? `<div class="greet">${nm}님, 다음 ${esc(t)}${josa(t, '은', '는')}<br><b>${VL[my] || '응답 완료'}</b>예요</div>` : `<div class="greet">${nm}님,<br><b>아직 응답 전</b>이에요</div><span class="sm muted" style="margin-top:-8px">아래에서 바로 눌러 주세요</span>`; }
+  return my ? `<div class="greet">${nm}님, 다음 ${esc(t)}${josa(t, '은', '는')}<br><b>${VL[my] || '응답 완료'}</b>${josa(VL[my] || '응답 완료', '이에요', '예요')}</div>` : `<div class="greet">${nm}님,<br><b>아직 응답 전</b>이에요</div><span class="sm muted" style="margin-top:-8px">아래에서 바로 눌러 주세요</span>`; }
 function vsRow(e, big){ const x = dObj(e.date); return `<div class="vsrow"><div class="tm">${clubCrest(null, big ? 52 : 44)}<b class="clamp2">${esc(curClub().name)}</b></div><div class="mid">${big ? '<span class="num" style="font-size:1.5rem;color:var(--text-3)">VS</span>' : `<span class="edate">${x.getMonth()+1}.${x.getDate()}(${dow(e.date)})</span><span class="etime num" style="font-size:1.75rem">${e.time}</span>`}${e.wear ? `<span class="chip" style="margin-top:4px">${esc(e.wear)}</span>` : ''}</div><div class="tm">${oppCrest(e.opp, big ? 52 : 44)}<b class="clamp2">${esc(e.opp || '상대 구하는 중')}</b></div></div>`; }
 // 홈 일정 카드 안에서 펼쳐 보는 참석 명단 (참석·늦참·게스트만 · 경기는 포지션별 · 불참·미응답은 자세히에서)
 function evTeamsOn(e){ return e.kind === 'internal' && !!(db.teamsOk || {})[e.id] && Object.keys((db.teams || {})[e.id] || {}).length > 0; }
