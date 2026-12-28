@@ -19,7 +19,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<script src="bridge.js?v=20261228094254"></script>
+<script src="bridge.js?v=20261228094506"></script>
 <style>
 @font-face{font-family:"Pretendard";font-weight:100 900;font-style:normal;font-display:swap;src:url(/fc/fonts/pretendard.woff2?v=1) format("woff2")}
 :root{
@@ -2746,10 +2746,11 @@ function momEndAt(e){ const m = /^(\d\d):(\d\d)$/, s0 = m.exec(e.time || ''), en
 function momWinMin(){ return db.momWin === 120 ? 120 : db.momWin === 'eve' ? 'eve' : 60; }
 function momClose2(e){ const w = momWinMin(), end = momEndAt(e); if (w !== 'eve') return end + w * 60e3; const d = new Date(end); if (d.getHours() >= 21) d.setDate(d.getDate() + 1); return d.setHours(22, 0, 0, 0); }
 // 기록 표시: 그날 골·도움이 있는 사람 모두 + 클린 2쿼터 이상 → 투표 후보 아래 작은 표시 (투표는 누구에게나)
-// 12.28 광주: 3명만 말고 기록 있는 사람 다 — 골·도움 점수(골 2·도움 1) 상위 3명은 진한 초록, 나머지는 연하게 (t.top)
+// 12.28 광주: 3명만 말고 기록 있는 사람 다 — 골·도움 점수(골 2·도움 1) 상위 3명(3등과 같은 점수 포함)은 진한 초록, 나머지는 연하게 (t.top)
 function momRecTags(e){ const t = {}; if (!e || e.old || !db.results[e.id]) return t; let L = []; MOM_BUSY++; try { L = momPick(e.id); } finally { MOM_BUSY--; }
   const top = new Set(); Object.defineProperty(t, 'top', { value: top, enumerable: false });
-  L.filter(x => (x.g || x.a) && !P(x.id).guest).forEach((x, i) => { t[x.id] = [x.g ? x.g + '골' : '', x.a ? x.a + '도움' : ''].filter(Boolean).join(' '); if (i < 3 && x.pts > 0) top.add(x.id); });
+  const R = L.filter(x => (x.g || x.a) && !P(x.id).guest), cut = R.length ? R[Math.min(2, R.length - 1)].pts : 0; // 3등과 점수가 같으면 함께 진하게
+  R.forEach(x => { t[x.id] = [x.g ? x.g + '골' : '', x.a ? x.a + '도움' : ''].filter(Boolean).join(' '); if (x.pts > 0 && x.pts >= cut) top.add(x.id); });
   const out = matchRec(e).out; L.forEach(x => { const o = out[x.id]; if (o && o.cq >= 2 && !P(x.id).guest) { t[x.id] = (t[x.id] ? t[x.id] + ' · ' : '') + '클린 ' + o.cq + 'Q'; top.add(x.id); } });
   return t; }
 // 내전 '상대 팀에게만' 투표(구단 설정 · 기본 꺼짐): 같은 팀이면 못 고름 · 팀이 없는 사람은 누구에게나
