@@ -19,7 +19,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<script src="bridge.js?v=20261228094506"></script>
+<script src="bridge.js?v=20261229163822"></script>
 <style>
 @font-face{font-family:"Pretendard";font-weight:100 900;font-style:normal;font-display:swap;src:url(/fc/fonts/pretendard.woff2?v=1) format("woff2")}
 :root{
@@ -2788,7 +2788,8 @@ function momInfo2(e){
 }
 function momWhy(mi){ const v = (mi.votes || {})[mi.winner] || 0, u = mi.v2 ? '점' : '표', g = mi.v2 && mi.med && mi.med[mi.winner] ? ' · 금메달 ' + mi.med[mi.winner][0] + '개' : ''; return mi.byStaff ? '운영진이 정했어요' : mi.byAuto ? '정하지 않아서 자동으로 정해졌어요' + (v ? ' · ' + v + u : ' · 골·도움 추천') : v + u + g + ' · 참석자 투표' + (mi.tie ? ' · 동점이라 득표 순서로' : ''); }
 // 메달 집계표(마감 뒤 · 그 경기에만 보여요 · 기록엔 1위 MOM만 남아요)
-function medTable(mi, n){ const L = (mi.top || []).slice(0, n || 5); if (!L.length) return ''; return `<div class="medt"><div class="mh"><span>순위</span><span class="grow">선수</span><span>🥇</span><span>🥈</span><span>🥉</span><span class="pt">점수</span></div>${L.map((id, i) => { const m = mi.med[id] || [0, 0, 0], rk = 1 + L.findIndex(x => mi.votes[x] === mi.votes[id] && mi.med[x][0] === m[0]); return `<div class="mr${id === mi.winner ? ' w' : ''}"><b>${rk}</b><span class="grow ell">${esc(P(id).guest ? P(id).short + ' 게스트' : P(id).name)}</span><span>${m[0]}</span><span>${m[1]}</span><span>${m[2]}</span><b class="pt">${mi.votes[id]}</b></div>`; }).join('')}${(mi.top || []).length > L.length ? `<span class="xs muted" style="text-align:center">그 밖에 ${(mi.top || []).length - L.length}명이 메달을 받았어요</span>` : ''}</div>`; }
+// 12.29 Ahn: 메달 받은 사람은 하위 순위까지 모두 보여요(전엔 5명 + '그 밖에 N명')
+function medTable(mi, n){ const L = (mi.top || []).slice(0, n || 99); if (!L.length) return ''; return `<div class="medt"><div class="mh"><span>순위</span><span class="grow">선수</span><span>🥇</span><span>🥈</span><span>🥉</span><span class="pt">점수</span></div>${L.map((id, i) => { const m = mi.med[id] || [0, 0, 0], rk = 1 + L.findIndex(x => mi.votes[x] === mi.votes[id] && mi.med[x][0] === m[0]); return `<div class="mr${id === mi.winner ? ' w' : ''}"><b>${rk}</b><span class="grow ell">${esc(P(id).guest ? P(id).short + ' 게스트' : P(id).name)}</span><span>${m[0]}</span><span>${m[1]}</span><span>${m[2]}</span><b class="pt">${mi.votes[id]}</b></div>`; }).join('')}${(mi.top || []).length > L.length ? `<span class="xs muted" style="text-align:center">그 밖에 ${(mi.top || []).length - L.length}명이 메달을 받았어요</span>` : ''}</div>`; }
 /** 이 경기 MOM 추천: 골 2점·도움 1점, 같으면 이긴 팀 → 이름 순 (노쇼·게스트 빼고) */
 function momPick(eid){ const e = ev(eid); if (!e || !db.results[eid]) return []; const ck = db.check[eid] || {}, pts = {}; matchRec(e).evs.forEach(x => { if (!x.og && x.p) pts[x.p] = (pts[x.p] || 0) + 2; if (x.as) pts[x.as] = (pts[x.as] || 0) + 1; });
   const rec = matchRec(e).out; return goers(eid).filter(id => db.people[id] && ck[id] !== 'noshow' && ck[id] !== 'dayoff').sort((a, b) => (!!P(a).guest - !!P(b).guest) || (pts[b] || 0) - (pts[a] || 0) || ((rec[b] || {}).res === 'w') - ((rec[a] || {}).res === 'w') || P(a).name.localeCompare(P(b).name)).map(id => ({ id, w: (rec[id] || {}).res === 'w', pts: pts[id] || 0, g: matchRec(e).evs.filter(x => x.p === id && !x.og).length, a: matchRec(e).evs.filter(x => x.as === id).length })); }
